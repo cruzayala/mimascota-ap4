@@ -24,7 +24,7 @@
 | `/detector_red` | `network.service.ts`, `estado-red.component.ts` |
 | `/modo_offline` | `almacen.service.ts`, `mascotas.service.ts`, `sync.service.ts`, `sincronizacion.page.ts` |
 
-El proyecto completo (incluido el proyecto Android de Capacitor) está en la carpeta [`app`](../../app) de este repositorio: https://github.com/cruzayala/mimascota-ap4
+El proyecto completo (incluido el proyecto Android de Capacitor) está en la carpeta [`app`](../../app) de este repositorio.
 
 ## Capturas
 
