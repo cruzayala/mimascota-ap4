@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mascotas" text=""></ion-back-button>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Ficha de {{ mascota()?.nombre }}</ion-title>
+  </ion-toolbar>
+  <!-- Indicador de red en tiempo real (detector_red) -->
+  <app-estado-red></app-estado-red>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (mascota(); as m) {
+    <!-- Componente: ion-card con la foto (gesto pinch/zoom) -->
+    <ion-card class="tarjeta-foto">
+      <div class="marco-foto" #marcoFoto [style.background]="m.color"
+           (touchstart)="alTocar($event)" (touchmove)="alMover($event)" (touchend)="alSoltar($event)"
+           (dblclick)="restablecer()">
+        <img [src]="m.foto" [alt]="'Foto de ' + m.nombre" draggable="false" />
+        @if (escala() > 1) {
+          <ion-chip class="zoom" (click)="restablecer()">x{{ escala().toFixed(1) }} · Restablecer</ion-chip>
+        } @else {
+          <span class="pista"><ion-icon name="expand-outline"></ion-icon> Pellizca para acercar</span>
+        }
+      </div>
+      <ion-card-header>
+        <ion-card-subtitle>{{ m.especie }} · {{ m.raza }}</ion-card-subtitle>
+        <ion-card-title>{{ m.nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="datos">
+          <div><small>Edad</small><strong>{{ m.edad }}</strong></div>
+          <div><small>Peso</small><strong>{{ m.peso }}</strong></div>
+          <div><small>Vacunas</small><strong>{{ m.vacunas.length }}</strong></div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Componente: ion-list -->
+    <ion-list inset="true">
+      <ion-item button [routerLink]="['/vacunas', m.id]" detail="true">
+        <ion-icon slot="start" name="medkit-outline" color="primary"></ion-icon>
+        <ion-label><h2>Vacunas</h2><p>Próxima: {{ m.proxima.nombre }}, {{ m.proxima.fecha }}</p></ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-icon slot="start" name="bandage-outline" color="primary"></ion-icon>
+        <ion-label><h2>Medicación</h2><p>{{ m.medicacion }}</p></ion-label>
+      </ion-item>
+      <ion-item>
+        <ion-icon slot="start" name="flask-outline" color="primary"></ion-icon>
+        <ion-label><h2>Laboratorio</h2><p>{{ m.laboratorio }}</p></ion-label>
+      </ion-item>
+    </ion-list>
+
+    <!-- Componente: ion-fab con lista de acciones -->
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+      <ion-fab-button aria-label="Acciones de la ficha"><ion-icon name="add-outline"></ion-icon></ion-fab-button>
+      <ion-fab-list side="top">
+        <ion-fab-button [routerLink]="['/vacunas', m.id]" aria-label="Ver vacunas"><ion-icon name="medkit-outline"></ion-icon></ion-fab-button>
+        <ion-fab-button (click)="aviso('Ficha lista para compartir')" aria-label="Compartir ficha"><ion-icon name="share-social-outline"></ion-icon></ion-fab-button>
+      </ion-fab-list>
+    </ion-fab>
+  } @else {
+    <p class="ayuda">Esta mascota ya no está en la lista.</p>
+  }
+</ion-content>

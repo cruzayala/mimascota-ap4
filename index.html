@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiMascota · AP4 Conectividad y modo offline</title>
+<style>
+  :root { --teal:#14665f; --deep:#082f2c; --orange:#f39200; --ink:#13232b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:linear-gradient(150deg,var(--teal),var(--deep)); color:#fff; min-height:100vh; }
+  main { max-width:1040px; margin:0 auto; padding:40px 20px 56px; }
+  .kick { font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#ffc56b; }
+  h1 { font-size:clamp(30px,5vw,48px); line-height:1.1; margin-top:10px; }
+  .sub { color:rgba(255,255,255,.85); margin-top:10px; font-size:18px; }
+  video { width:100%; margin-top:28px; border-radius:16px; background:#000; box-shadow:0 24px 60px rgba(0,0,0,.4); }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .links a { background:#fff; color:var(--ink); text-decoration:none; font-weight:700; padding:12px 18px; border-radius:12px; }
+  .links a.alt { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+  footer { margin-top:32px; color:rgba(255,255,255,.75); font-size:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kick">UAPA · Programación de Dispositivos Móviles · Semana IV</div>
+  <h1>MiMascota · AP4 Conectividad y modo offline</h1>
+  <p class="sub">Detector de red, guardado local y sincronización automática, probados en el emulador de Android Studio (Pixel 7, Android 15).</p>
+  <video controls preload="metadata" playsinline>
+    <source src="entrega/AP4_Perez_Maximo.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el video. <a href="entrega/AP4_Perez_Maximo.mp4">Descárgalo aquí</a>.
+  </video>
+  <div class="links">
+    <a href="https://github.com/cruzayala/mimascota-ap4">Código en GitHub</a>
+    <a class="alt" href="https://github.com/cruzayala/mimascota-ap4/tree/main/entrega/detector_red">/detector_red</a>
+    <a class="alt" href="https://github.com/cruzayala/mimascota-ap4/tree/main/entrega/modo_offline">/modo_offline</a>
+    <a class="alt" href="https://github.com/cruzayala/mimascota-ap4/tree/main/entrega/documentacion">/documentacion</a>
+    <a class="alt" href="entrega/AT4_Perez_Maximo.pdf">AT4 (PDF)</a>
+  </div>
+  <footer>Máximo Junior Pérez Morel · Matrícula 100073842<br>Universidad Abierta para Adultos (UAPA)</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Mis mascotas</ion-title>
+  </ion-toolbar>
+  <!-- Indicador de red en tiempo real (detector_red) -->
+  <app-estado-red></app-estado-red>
+</ion-header>
+
+<ion-content>
+  <!-- Componente: ion-refresher (gesto pull-to-refresh) -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingText="Suelta para sincronizar" refreshingText="Sincronizando..."></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Componente: ion-card -->
+  <ion-card class="resumen">
+    <ion-card-header>
+      <ion-card-subtitle>Próximo pendiente</ion-card-subtitle>
+      <ion-card-title>Antirrábica de Luna</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      10 de diciembre · {{ datos.mascotas().length }} mascotas registradas
+      <ion-note class="sincronizado">{{ hora() }}</ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <p class="ayuda">Desliza una mascota a la izquierda para eliminarla o mantenla presionada para ver más opciones.</p>
+
+  <!-- Componentes: ion-list + ion-item-sliding (gesto swipe para eliminar) -->
+  <ion-list inset="true" class="lista-mascotas">
+    @for (m of datos.mascotas(); track m.id) {
+      <ion-item-sliding #deslizable>
+        <ion-item button detail="true" (click)="abrirFicha(m, $event)"
+                  (touchstart)="inicioLongPress($event, m.id)" (touchmove)="moverLongPress($event)" (touchend)="finLongPress($event)"
+                  (mousedown)="inicioLongPress($event, m.id)" (mousemove)="moverLongPress($event)" (mouseup)="finLongPress($event)"
+                  (contextmenu)="$event.preventDefault()">
+          <ion-avatar slot="start" [style.background]="m.color"><img [src]="m.foto" [alt]="'Foto de ' + m.nombre" /></ion-avatar>
+          <ion-label>
+            <h2>{{ m.nombre }}</h2>
+            <p>{{ m.especie }} · {{ m.edad }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item-options side="end" (ionSwipe)="eliminar(m, deslizable)">
+          <ion-item-option color="danger" expandable (click)="eliminar(m, deslizable)">
+            <ion-icon slot="top" name="trash-outline"></ion-icon>
+            Eliminar
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <ion-item><ion-label>No hay mascotas. Hala hacia abajo o usa + para agregar.</ion-label></ion-item>
+    }
+  </ion-list>
+
+  <!-- Componente: ion-fab -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="agregar()" aria-label="Agregar mascota">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

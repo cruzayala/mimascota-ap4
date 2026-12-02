@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mascotas" text=""></ion-back-button>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Vacunas de {{ mascota()?.nombre }}</ion-title>
+  </ion-toolbar>
+  <!-- Indicador de red en tiempo real (detector_red) -->
+  <app-estado-red></app-estado-red>
+</ion-header>
+
+<ion-content>
+  <!-- Componente: ion-refresher (gesto pull-to-refresh) -->
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content pullingText="Suelta para actualizar" refreshingText="Consultando a la clínica..."></ion-refresher-content>
+  </ion-refresher>
+
+  @if (mascota(); as m) {
+    <!-- Componente: ion-card -->
+    <ion-card class="proxima">
+      <ion-card-header>
+        <ion-card-subtitle>Próxima</ion-card-subtitle>
+        <ion-card-title>{{ m.proxima.nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="fecha">{{ m.proxima.fecha }}</p>
+        <ion-button expand="block" (click)="alternarAviso()">
+          <ion-icon slot="start" [name]="avisoActivo() ? 'notifications' : 'notifications-outline'"></ion-icon>
+          {{ avisoActivo() ? 'Desactivar aviso' : 'Activar aviso' }}
+        </ion-button>
+        <p class="estado" [class.activo]="avisoActivo()">{{ avisoActivo() ? 'Aviso activo' : 'Aviso desactivado' }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Componentes: ion-list + ion-item-sliding -->
+    <ion-list inset="true">
+      <ion-list-header>
+        <ion-label>Historial</ion-label>
+        <ion-note>Actualizado {{ hora() }}</ion-note>
+      </ion-list-header>
+      @for (v of m.vacunas; track v.id) {
+        <ion-item-sliding #deslizable>
+          <ion-item>
+            <ion-label><h2>{{ v.nombre }}</h2><p>{{ v.fecha }}</p></ion-label>
+            <ion-badge slot="end" color="success">{{ v.estado }}</ion-badge>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="eliminarVacuna(v, deslizable)">
+              <ion-icon slot="top" name="trash-outline"></ion-icon>Eliminar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      } @empty {
+        <ion-item><ion-label>Sin vacunas registradas.</ion-label></ion-item>
+      }
+    </ion-list>
+
+    <!-- Componente: ion-fab -->
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+      <ion-fab-button (click)="registrar()" aria-label="Registrar vacuna"><ion-icon name="add-outline"></ion-icon></ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

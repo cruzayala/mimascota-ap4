@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#F5EAD8"/>
+<ellipse cx="200" cy="292" rx="140" ry="20" fill="#000" opacity=".06"/><ellipse cx="200" cy="252" rx="88" ry="56" fill="#f0a85a"/>
+<path d="M132 120 L140 52 L188 96 Z" fill="#f0a85a"/><path d="M268 120 L260 52 L212 96 Z" fill="#f0a85a"/>
+<path d="M146 104 L150 72 L174 96 Z" fill="#f3b9a8"/><path d="M254 104 L250 72 L226 96 Z" fill="#f3b9a8"/>
+<ellipse cx="200" cy="152" rx="80" ry="70" fill="#f0a85a"/><path d="M180 92 L200 120 L220 92" stroke="#c9802c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="170" cy="148" rx="10" ry="13" fill="#2f7f4f"/><ellipse cx="230" cy="148" rx="10" ry="13" fill="#2f7f4f"/><ellipse cx="170" cy="149" rx="3" ry="9" fill="#13232b"/><ellipse cx="230" cy="149" rx="3" ry="9" fill="#13232b"/>
+<path d="M192 172 L208 172 L200 182 Z" fill="#e88b8b"/><path d="M200 182 Q190 194 182 188 M200 182 Q210 194 218 188" stroke="#13232b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M150 178 L110 172 M150 186 L112 192 M250 178 L290 172 M250 186 L288 192" stroke="#13232b" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="152" y="220" width="96" height="13" rx="6.5" fill="#e7744d"/></svg>
